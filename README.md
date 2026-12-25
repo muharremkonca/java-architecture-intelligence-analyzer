@@ -2,15 +2,15 @@
 
 A deterministic Java code intelligence tool that analyzes source code and turns its structure into architecture-level information.
 
-The project starts with **JavaParser-based static analysis**. It aims to build a reliable, evidence-backed representation of a Java codebase before adding optional AI capabilities. The goal is to help developers and architecture teams understand dependencies, identify structural risks, and provide AI agents with useful project context.
+The project starts with **JavaParser-based static analysis**. It builds a reliable, evidence-backed representation of a Java codebase before adding optional AI capabilities. The goal is to help developers and architecture teams understand dependencies, identify structural risks, and provide AI agents with useful project context.
 
-> The project is under active development. The initial milestones focus on a small, testable analysis core.
+> The project is under active development. The first milestone provides source discovery, AST parsing, a compact analysis model, and JSON output.
 
 ## Why this project?
 
-Understanding a mature Java application is often harder than understanding an individual class. Important architectural knowledge is distributed across packages, imports, interfaces, implementations, and dependencies.
+Understanding a mature Java application is often harder than understanding an individual class. Architectural knowledge is distributed across packages, imports, interfaces, implementations, and dependencies.
 
-This project explores a practical pipeline:
+The analyzer is being developed as a practical pipeline:
 
 1. Parse Java source code.
 2. Extract structural information.
@@ -20,51 +20,38 @@ This project explores a practical pipeline:
 6. Export structured, traceable architecture context.
 7. Optionally make that context available to AI workflows.
 
-The analyzer is intended to complement—not replace—build tools, tests, code review, and human architectural decisions.
-
 ## Architecture
 
 ```text
-             Java source code
-                    |
-                    v
-              JavaParser
-                    |
-                    v
-          Source analysis model
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Resolver   Dependency  Metrics
-                    graph
-          |         |         |
-          +---------+---------+
-                    |
-                    v
-             Rule evaluation
-                    |
-                    v
-              Report model
-                    |
-          +---------+----------+
-          |                    |
-          v                    v
-      JSON reports       AI-ready context
-                              |
-                         Spring AI
-                         (optional)
+Java source code
+      |
+      v
+  JavaParser
+      |
+      v
+Source analysis model
+      |
+      +----------> Dependency graph
+      |
+      +----------> Architecture rules
+      |
+      v
+ Report model
+      |
+      +----------> JSON / Graphviz
+      |
+      +----------> AI-ready context (optional Spring AI)
 ```
 
-## Planned capabilities
+## Current capabilities
 
-- **Source discovery and parsing** — discover Java files and extract packages, imports, classes, interfaces, enums, records, annotations, methods, and source locations.
-- **Symbol resolution** — distinguish project-owned types from JDK and external dependencies.
-- **Dependency analysis** — build type-level and package-level dependency graphs.
-- **Architecture rules** — detect cyclic dependencies, unwanted coupling, and configurable layer violations.
-- **Metrics and reports** — export machine-readable JSON and visual Graphviz representations.
-- **AI-ready context** — provide grounded architecture information to AI assistants and agents, with evidence pointing back to source locations.
-- **Optional AI integration** — explore Spring AI without making the deterministic analysis core depend on an LLM.
+- Recursively discovers Java source files.
+- Parses source using JavaParser.
+- Extracts top-level classes, interfaces, enums, annotations, and records.
+- Captures package names, imports, method signatures, file paths, and declaration line numbers.
+- Produces a structured project analysis model.
+- Exports the analysis as formatted JSON through a command-line entry point.
+- Includes tests for source discovery, type extraction, empty directories, and invalid input.
 
 ## Technology
 
@@ -73,9 +60,7 @@ The analyzer is intended to complement—not replace—build tools, tests, code 
 - JavaParser
 - Jackson
 - JUnit 5
-- Spring AI (planned optional integration)
-
-Exact dependency versions and implementation details will evolve as the project is built and validated.
+- Spring AI (planned as an optional integration)
 
 ## Getting started
 
@@ -84,13 +69,25 @@ Prerequisites:
 - JDK 25
 - Maven 3.9+
 
-Build and run tests:
+Run tests:
 
 ```bash
 mvn clean test
 ```
 
-The command-line interface and sample analysis project will be added in the initial implementation milestones.
+Build the project:
+
+```bash
+mvn clean package
+```
+
+Run the CLI with Maven's dependency classpath available:
+
+```bash
+mvn exec:java -Dexec.mainClass=io.github.muharremkonca.analyzer.cli.AnalyzerApplication -Dexec.args="/path/to/java-sources"
+```
+
+The command prints a JSON document containing the source root, source-file count, parsed-type count, and extracted type details.
 
 ## Roadmap
 
@@ -120,7 +117,7 @@ The command-line interface and sample analysis project will be added in the init
 
 ## Status
 
-Early-stage project. Features are introduced incrementally; consult the roadmap and repository history for implementation progress.
+Milestone 0.1 implementation is committed. The next milestone focuses on symbol resolution and dependency graph construction.
 
 ## License
 
