@@ -76,7 +76,7 @@ public final class JavaSourceAnalyzer {
             case CLASS -> "class";
             case INTERFACE -> "interface";
             case ENUM -> "enum";
-            case ANNOTATION_DECLARATION -> "annotation";
+            case ANNOTATION -> "annotation";
             case RECORD -> "record";
         };
 
